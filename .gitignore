@@ -1,0 +1,6 @@
+minio_data
+init_clickhouse
+flows
+clickhouse_data
+__pycache__
+фыв
