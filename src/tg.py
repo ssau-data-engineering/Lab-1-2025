@@ -73,7 +73,6 @@ def send_weather_forecast(df: pd.DataFrame):
             # Skip if no forecast available
             continue
 
-        # Assuming next day forecast is the first row for simplicity
         forecast = city_forecast.iloc[0]
 
         # Construct a human-readable message

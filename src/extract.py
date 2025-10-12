@@ -28,6 +28,8 @@ def fetch_weather(city):
         "latitude": CITIES[city]["lat"],
         "longitude": CITIES[city]["lon"],
         "hourly": "temperature_2m,precipitation,wind_speed_10m,wind_direction_10m",
+        "start_date": TOMORROW,
+        "end_date": TOMORROW
     }
     resp = requests.get("https://api.open-meteo.com/v1/forecast", params=params)
     resp.raise_for_status()

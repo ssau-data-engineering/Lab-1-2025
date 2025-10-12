@@ -20,7 +20,6 @@ ORDER BY (city, date);
 
 CREATE TABLE IF NOT EXISTS tg_bot_users (
     user_id String,
-    city String,
-    conversation_id String,
+    city String
 ) ENGINE = MergeTree()
 ORDER BY (user_id)
