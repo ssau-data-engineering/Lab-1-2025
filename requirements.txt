@@ -1,0 +1,6 @@
+prefect
+clickhouse-connect
+minio
+requests
+python-dotenv
+pydantic
