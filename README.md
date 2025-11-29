@@ -1,3 +1,89 @@
+# ETL Пайплайн погодных данных
+
+## 1. Клонирование репозитория
+
+```bash
+git clone https://github.com/Dmitryser1/ETL_Serafimovich_Lab1.git
+cd ETL_Serafimovich_Lab1
+```
+
+## 2. Настройка Python окружения
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## 3. Запуск Docker сервисов
+
+```bash
+docker-compose up -d clickhouse minio
+```
+
+## 4. Проверка сервисов
+
+```bash
+docker-compose ps
+```
+
+## 5. Проверка ClickHouse таблиц
+
+```bash
+docker exec -it clickhouse clickhouse-client --user user --password password --query "SHOW TABLES FROM weather"
+```
+
+## 6. Очистка данных
+
+```bash
+docker exec -it clickhouse clickhouse-client --user user --password password --query "TRUNCATE TABLE weather.weather_hourly"
+docker exec -it clickhouse clickhouse-client --user user --password password --query "TRUNCATE TABLE weather.weather_daily"
+```
+
+## 7. Запуск ETL пайплайна напрямую
+
+```bash
+python etl/flows/weather_etl.py
+```
+
+## 8. Проверка данных в ClickHouse
+
+```bash
+docker exec -it clickhouse clickhouse-client --user user --password password --query "SELECT count(*) FROM weather.weather_hourly"
+docker exec -it clickhouse clickhouse-client --user user --password password --query "SELECT * FROM weather.weather_daily"
+```
+
+## 9. Настройка Prefect
+
+```bash
+prefect server start
+python etl/setup_deployment.py
+prefect worker start --type process --api-url "http://localhost:4200/api"
+prefect deployment run 'weather-etl/weather-daily-lab'
+```
+
+## 10. Проверка в интерфейсах
+
+### MinIO Console:
+
+- URL: http://localhost:9101
+
+- Логин: minioadmin
+
+- Пароль: minioadmin
+
+### Prefect UI:
+
+- URL: http://localhost:4200
+
+### ClickHouse (веб-интерфейс):
+
+- URL: http://localhost:8123
+
+- Команда для проверки: SELECT * FROM weather.weather_daily
+
+
+
 # Задание к лабораторной работе №1
 
 ## Цели работы
