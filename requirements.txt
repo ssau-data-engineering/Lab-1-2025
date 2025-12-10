@@ -1,0 +1,6 @@
+prefect
+requests
+pandas
+clickhouse-connect
+minio
+python-dotenv
