@@ -1,0 +1,35 @@
+# Prefect
+.prefect/
+.prefectignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+venv*/
+ENV/
+.venv/
+
+# ClickHouse & MinIO local data
+clickhouse_data/
+minio_data/
+
+# Logs & temp
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets & config (если будет)
+.env
+secrets.yaml
