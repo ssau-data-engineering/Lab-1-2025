@@ -15,7 +15,10 @@ def create_tables():
         time DateTime,
         temperature Float32,
         humidity UInt8,
-        precipitation Float32
+        precipitation Float32,
+        windspeed Float32,
+        windgusts Float32,
+        winddirection UInt16
     ) ENGINE = MergeTree()
     ORDER BY (city, time)
     """)
@@ -24,8 +27,9 @@ def create_tables():
     CREATE TABLE IF NOT EXISTS weather_daily (
         city String,
         date Date,
-        temperature Float32,
-        humidity Float32,
+        temperature_min Float32,
+        temperature_max Float32,
+        temperature_avg Float32,
         precipitation Float32
     ) ENGINE = MergeTree()
     ORDER BY (city, date)
@@ -37,13 +41,17 @@ def insert_hourly(records):
     rows = [
         (
             r["city"],
-            datetime.fromisoformat(r["time"]),  # <-- конвертация в datetime
+            datetime.fromisoformat(r["time"]),
             r["temperature"],
             r["humidity"],
-            r["precipitation"]
+            r["precipitation"],
+            r.get("windspeed", 0.0),
+            r.get("windgusts", 0.0),
+            r.get("winddirection", 0)
         )
         for r in records
     ]
+
     client.insert("weather_hourly", rows)
     print(f"Inserted {len(rows)} rows into weather_hourly")
 
@@ -51,12 +59,14 @@ def insert_daily(records):
     rows = [
         (
             r["city"],
-            datetime.fromisoformat(r["date"]).date(),  # <-- конвертация в date
-            r["temperature"],
-            r["humidity"],
+            datetime.fromisoformat(r["date"]).date(),
+            r["temperature_min"],
+            r["temperature_max"],
+            r["temperature_avg"],
             r["precipitation"]
         )
         for r in records
     ]
+
     client.insert("weather_daily", rows)
     print(f"Inserted {len(rows)} rows into weather_daily")

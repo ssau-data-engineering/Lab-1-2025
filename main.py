@@ -6,6 +6,8 @@ from get_weather import get_weather
 moscow = get_weather(55.75, 37.62)
 samara = get_weather(53.23, 50.22)
 
+print(moscow, samara)
+
 save_raw_json("moscow", moscow)
 save_raw_json("samara", samara)
 
@@ -16,6 +18,8 @@ all_hourly = moscow_hourly + samara_hourly
 moscow_daily = aggregate_daily(moscow_hourly)
 samara_daily = aggregate_daily(samara_hourly)
 all_daily = moscow_daily + samara_daily
+
+print(all_daily, all_hourly)
 
 create_tables()
 
