@@ -1,0 +1,41 @@
+services:
+# MinIO - объектное хранилище
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin # Логин администратора (по умолчанию)
+      MINIO_ROOT_PASSWORD: minioadmin # Пароль администратора (по умолчанию)
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+# ClickHouse - СУБД
+  clickhouse:
+    image: clickhouse/clickhouse-server
+    ports:
+      - "8123:8123"
+    environment:
+      CLICKHOUSE_USER: admin # Имя пользователя
+      CLICKHOUSE_PASSWORD: password # Пароль пользователя
+      CLICKHOUSE_DB: weather
+    volumes:
+      - ./tables.sql:/docker-entrypoint-initdb.d/tables.sql
+      - clickhouse_data:/var/lib/clickhouse
+ # Prefect Server - оркестратор
+  prefect-server:
+    image: prefecthq/prefect:2-python3.9
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
+    environment:
+      PREFECT_SERVER_API_HOST: 0.0.0.0
+      PREFECT_SERVER_API_PORT: 4200
+    depends_on:
+      - clickhouse # Зависит от ClickHouse (ждет его запуска)
+      - minio # Зависит от MinIO (ждет его запуска)
+
+volumes:
+  minio_data:
+  clickhouse_data:
