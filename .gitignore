@@ -61,7 +61,3 @@ minio_data/
 .Trashes
 ehthumbs.db
 Thumbs.db
-
-# Project specific
-*.pdf
-!REPORT.md
